@@ -21,7 +21,6 @@ public class OverloadingInheritance {
     }
 
     static class Renderer {
-        // These methods demonstrate overloading.
         void draw(Shape shape) {
             System.out.println("Overloaded draw(Shape)");
         }
@@ -42,12 +41,10 @@ public class OverloadingInheritance {
         Shape shape2 = new Square();
 
         System.out.println("Overloading version:");
-        // Both calls choose draw(Shape), because the variables are declared Shape.
         renderer.draw(shape1);
         renderer.draw(shape2);
 
         System.out.println("\nOverriding version:");
-        // The actual object decides which overridden method runs.
         shape1.draw();
         shape2.draw();
     }

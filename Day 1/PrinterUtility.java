@@ -45,7 +45,6 @@ public class PrinterUtility {
         printer.print("Hello");
         printer.print(new int[]{1, 2, 3});
 
-        // Widening: short and byte choose print(int); float chooses print(double).
         short s = 5;
         byte b = 6;
         float f = 7.5f;
@@ -53,17 +52,14 @@ public class PrinterUtility {
         printer.print(b);
         printer.print(f);
 
-        // Integer and Character can be passed to Object through boxing.
         Integer boxedInt = 25;
         Character boxedChar = 'B';
         printer.print((Object) boxedInt);
         printer.print((Object) boxedChar);
 
-        // Cast null to choose the intended reference-type overload.
         printer.print((String) null);
         printer.print((int[]) null);
 
-        // Both calls use the String varargs overload.
         printer.print("a", "b");
         printer.print(new String[]{"a", "b"});
     }

@@ -11,7 +11,7 @@ public class InitializationOrder {
 
         Vehicle(String name) {
             System.out.println("4. Vehicle constructor: " + name);
-            describe(); // Calling an overridable method from a constructor is risky.
+            describe();
         }
 
         void describe() {
@@ -43,12 +43,9 @@ public class InitializationOrder {
 
         @Override
         void describe() {
-            // During the parent constructor, wheels still has its default value 0.
             System.out.println("Car description; wheels = " + wheels);
         }
     }
-
-    // Safer version: the parent constructor does not call an overridable method.
     static class SafeVehicle {
         SafeVehicle() {
             System.out.println("SafeVehicle constructor");

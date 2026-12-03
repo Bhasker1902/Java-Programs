@@ -38,16 +38,15 @@ public class ParkingLot {
         }
 
         int hourlyRate() {
-            // Example rates: car Rs. 50/hour; other vehicles Rs. 30/hour.
             return vehicle.type.equalsIgnoreCase("Car") ? 50 : 30;
         }
 
         long extraFee() {
             long fee = 0;
-            if ((extras & VALET) != 0) fee += 10000;       // Rs. 100
-            if ((extras & COVERED) != 0) fee += 5000;      // Rs. 50
-            if ((extras & EV_CHARGING) != 0) fee += 7500;  // Rs. 75
-            return fee; // All amounts are paise.
+            if ((extras & VALET) != 0) fee += 10000;       
+            if ((extras & COVERED) != 0) fee += 5000;      
+            if ((extras & EV_CHARGING) != 0) fee += 7500;  
+            return fee;
         }
 
         long calculateFee(int hours) {
@@ -55,7 +54,6 @@ public class ParkingLot {
         }
 
         long calculateFee(long minutes) {
-            // Any started hour is charged as a full hour.
             long hours = (minutes + 59) / 60;
             return hours * hourlyRate() * 100 + extraFee();
         }
@@ -71,7 +69,7 @@ public class ParkingLot {
         long calculateFee(String discountCode) {
             long amount = calculateFee(1);
             if ("STUDENT".equalsIgnoreCase(discountCode)) {
-                amount = (amount * 90 + 50) / 100; // 10% discount.
+                amount = (amount * 90 + 50) / 100; 
             }
             return amount;
         }

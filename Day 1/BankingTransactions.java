@@ -20,7 +20,6 @@ public class BankingTransactions {
         }
 
         void transfer(Account to, double amount) {
-            // Same operation, different parameter order.
             transfer(amount, to);
         }
 
@@ -56,16 +55,10 @@ public class BankingTransactions {
         acc1.transfer(500, acc2, "College fee");
         acc2.transfer(200, acc1, true);
 
-        // These are different signatures because their parameter order differs.
         acc1.transfer(acc2, 100);
 
         System.out.println("\nFinal balances:");
         acc1.display();
         acc2.display();
-
-        /*
-         * transfer(100, acc2) and transfer(acc2, 100) are both valid,
-         * but having two parameter orders for the same action can confuse users.
-         */
     }
 }

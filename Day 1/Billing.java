@@ -1,7 +1,6 @@
 public class Billing {
 
     static class Billing {
-        // Converts a rupee string into paise without using double.
         static long toPaise(String rupees) {
             String[] parts = rupees.split("\\.");
             long wholeRupees = Long.parseLong(parts[0]);
@@ -16,7 +15,6 @@ public class Billing {
             return wholeRupees * 100 + paise;
         }
 
-        // Rounded to the nearest paisa using integer arithmetic.
         static long applyDiscount(long paise, int percent) {
             return (paise * (100L - percent) + 50) / 100;
         }
@@ -35,7 +33,6 @@ public class Billing {
         long second = Billing.toPaise("0.20");
         System.out.println("0.10 + 0.20 = " + Billing.format(first + second));
 
-        // Example bill: three items costing Rs. 199.99, Rs. 250.00 and Rs. 100.50.
         long item1 = Billing.toPaise("199.99");
         long item2 = Billing.toPaise("250.00");
         long item3 = Billing.toPaise("100.50");

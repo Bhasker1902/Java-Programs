@@ -53,10 +53,8 @@ public class OverloadedCalculator {
         System.out.println("Three values: " + calculator.add(1, 2, 3));
         System.out.println("No values: " + calculator.add());
 
-        // 10L is widened to double, so add(int, double) is selected.
         System.out.println("Tricky call add(5, 10L): " + calculator.add(5, 10L));
 
-        // 'a' widens to int, so add(int, int) is selected.
         System.out.println("Tricky call add('a', 1): " + calculator.add('a', 1));
 
         System.out.println("Circle area: " + calculator.area(5));

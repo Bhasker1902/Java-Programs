@@ -20,7 +20,6 @@ public class GradeProcessor {
     }
 
     public static void main(String[] args) {
-        // The three subjects have weights 3, 2 and 1.
         processStudent("Arun", 90, 80, 70, 3, 2, 1);
         processStudent("Bala", 75, 65, 60, 3, 2, 1);
         processStudent("Charan", 40, 20, 50, 3, 2, 1);

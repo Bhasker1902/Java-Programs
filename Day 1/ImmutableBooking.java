@@ -26,7 +26,7 @@ public class ImmutableBooking {
         }
 
         String[] getServices() {
-            return services.clone(); // Never expose the original array.
+            return services.clone();
         }
 
         void display() {
@@ -40,10 +40,8 @@ public class ImmutableBooking {
         String[] originalServices = {"Spa", "Breakfast"};
         Booking booking = new Booking("Arun", 205, originalServices);
 
-        // Changing the original array should not change the booking.
         originalServices[0] = "Changed service";
 
-        // Changing the array returned by the getter should not change it either.
         String[] returnedServices = booking.getServices();
         returnedServices[1] = "Changed breakfast";
 

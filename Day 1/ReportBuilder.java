@@ -7,7 +7,6 @@ public class ReportBuilder {
         private final String format;
         private final String colour;
 
-        // Approach A: telescoping constructors.
         Report(String title) {
             this(title, "Unknown", 0, "PDF", "Black");
         }
@@ -25,7 +24,6 @@ public class ReportBuilder {
             this.colour = colour;
         }
 
-        // Approach B: static factory methods.
         static Report quick(String title) {
             return new Report(title);
         }
@@ -34,7 +32,6 @@ public class ReportBuilder {
             return new Report(title, author, pages, "PDF", "Black");
         }
 
-        // Approach C: nested Builder class.
         static class Builder {
             private final String title;
             private String author = "Unknown";
@@ -99,9 +96,5 @@ public class ReportBuilder {
         System.out.println("Builder pattern:");
         third.display();
 
-        /*
-         * When a class has many optional fields, I would choose Builder.
-         * It makes object creation clear and avoids many long constructors.
-         */
     }
 }

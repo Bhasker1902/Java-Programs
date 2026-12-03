@@ -7,19 +7,19 @@ public class TypePromotion {
     public static void main(String[] args) {
         byte a = 10;
         byte b = 20;
-        int byteResult = a + b; // byte + byte becomes int.
+        int byteResult = a + b;
         System.out.println("byte + byte = " + byteResult);
         System.out.print("Result type: ");
         showType(byteResult);
 
         char letter = 'A';
-        int charResult = letter + 5; // char is promoted to int.
+        int charResult = letter + 5;
         System.out.println("\nchar + int = " + charResult);
         System.out.print("Result type: ");
         showType(charResult);
 
         int x = 3;
-        x *= 2.5; // Compound assignment converts the result back to int.
+        x *= 2.5;
         System.out.println("\nAfter x *= 2.5, x = " + x);
 
         System.out.println("\nInteger division: 10 / 3 = " + (10 / 3));

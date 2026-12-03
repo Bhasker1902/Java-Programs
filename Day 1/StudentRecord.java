@@ -48,7 +48,7 @@ public class StudentRecord {
         Student s3 = new Student(103, "Charan", "CSE", 60000);
         Student s4 = new Student(104, "Divya", "IT", 55000,
                 "divya@example.com");
-        Student s5 = new Student(s2); // Copy constructor.
+        Student s5 = new Student(s2);
 
         System.out.println("Student records:");
         s1.display();
@@ -57,7 +57,6 @@ public class StudentRecord {
         s4.display();
         s5.display();
 
-        // Changing the original does not change the copied student's fields.
         s2.name = "Bala Updated";
         System.out.println("\nAfter changing the original:");
         System.out.print("Original: ");

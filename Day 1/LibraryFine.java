@@ -43,19 +43,16 @@ public class LibraryFine {
             }
         }
 
-        // Example fine rate: Rs. 2 per late day, stored as 200 paise.
         long calculateFine(int days) {
             return Math.max(0, days) * 200L;
         }
 
-        // Converts late milliseconds to started 24-hour days.
         long calculateFine(long milliseconds) {
             long dayInMilliseconds = 24L * 60 * 60 * 1000;
             long days = (milliseconds + dayInMilliseconds - 1) / dayInMilliseconds;
             return calculateFine((int) days);
         }
 
-        // Premium members receive a 50% discount in this example.
         long calculateFine(int days, boolean isPremiumMember) {
             long fine = calculateFine(days);
             return isPremiumMember ? (fine + 1) / 2 : fine;
@@ -87,7 +84,6 @@ public class LibraryFine {
         System.out.println("Premium member fine for 3 days: "
                 + member.formatFine(member.calculateFine(3, true)));
 
-        // Widening: 2L selects calculateFine(long), not calculateFine(int).
         System.out.println("Widening example: "
                 + member.formatFine(member.calculateFine(2L)));
     }
